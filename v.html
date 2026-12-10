@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-jWmYvnij/fa01NkWvYpv7ooVxkZR89rKAuNbORYb9uQrVP1oUbjlCrQplxaKhQHv' 'sha384-ZQV0XuO/DbbngVA2FQ1NlCmPoR0r39gEZmOCZYQKJhVtjYg6LiCb9az6cgGpFZyH'; style-src 'self'; img-src data:; media-src blob:; connect-src 'self'; frame-src 'self'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-R9BE8tE0yqISc9JE8ipHiqYdx/YtCL7zBUDoKqg6AB0uLb9J0CGfYdHgnnFyM5Xn' 'sha384-ZQV0XuO/DbbngVA2FQ1NlCmPoR0r39gEZmOCZYQKJhVtjYg6LiCb9az6cgGpFZyH'; style-src 'self'; img-src data:; media-src blob:; connect-src 'self'; frame-src 'self'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>МЫ · Живой альбом</title>
-  <script src="book-focus.js" integrity="sha384-jWmYvnij/fa01NkWvYpv7ooVxkZR89rKAuNbORYb9uQrVP1oUbjlCrQplxaKhQHv"></script>
-  <script defer src="stream-my.js" integrity="sha384-ZQV0XuO/DbbngVA2FQ1NlCmPoR0r39gEZmOCZYQKJhVtjYg6LiCb9az6cgGpFZyH"></script>
+  <script src="book-dec10.js" integrity="sha384-R9BE8tE0yqISc9JE8ipHiqYdx/YtCL7zBUDoKqg6AB0uLb9J0CGfYdHgnnFyM5Xn"></script>
+  <script defer src="stream-dec10.js" integrity="sha384-ZQV0XuO/DbbngVA2FQ1NlCmPoR0r39gEZmOCZYQKJhVtjYg6LiCb9az6cgGpFZyH"></script>
 </head>
 <body>
   <main class="cover" id="main">
@@ -26,7 +26,18 @@
   <section class="overlay" id="scanner" hidden aria-label="Распознавание фотографии">
     <div id="frame"></div>
     <div class="scan-top"><button id="exit-camera">Закрыть камеру</button><button id="scan-voice" hidden>Включить звук</button></div>
-    <div class="scan-bottom"><p id="scan-status" role="status"></p><button class="scan-fallback" id="scan-play" hidden>Запустить ролик</button><button class="scan-fallback" id="scan-retry" hidden>Попробовать ещё раз</button></div>
+    <div class="scan-bottom" id="feedback"><p id="scan-status" role="status"></p><button class="scan-fallback" id="scan-play" hidden>Запустить ролик</button><button class="scan-fallback" id="scan-retry" hidden>Попробовать ещё раз</button></div>
+    <div class="timeline" id="timeline" hidden>
+      <button id="transport" type="button" aria-label="Приостановить видео">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+          <path id="transport-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+        </svg>
+      </button>
+      <span id="elapsed" aria-hidden="true">0:00</span>
+      <input id="seek" type="range" min="0" max="1" value="0" step="0.01"
+             aria-label="Перемотка видео" aria-valuetext="0:00">
+      <span id="total" aria-hidden="true">0:00</span>
+    </div>
   </section>
 </body>
 </html>
